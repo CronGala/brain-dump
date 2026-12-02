@@ -7,6 +7,7 @@
     "name": "Gianluca Carputo (CronGala)",
     "url": "https://github.com/CronGala"
   },
+  "types": "./types/index.d.ts",
   "icon": "./assets/brain-dump-logo.png",
   "homepage": "https://github.com/CronGala/brain-dump",
   "documentationUrl": "https://github.com/CronGala/brain-dump/tree/main/docs",
