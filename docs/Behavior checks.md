@@ -1,10 +1,12 @@
 # Behavior checks
 
+This is a manual acceptance checklist for the maintainer. Use it after workflow or client changes to catch regressions in review, version selection, and host integration. It is documentation only: the plugin does not load it, and the build does not execute these scenarios.
+
 ## Test procedure
 
 These are acceptance scenarios, not claims of successful model runs. Package construction and byte checks are automated by the build. Installation, discovery, language handling, and conversational behavior require actual client testing. Record the client version, date, invocation method, observed result, and any failure before claiming support has been tested.
 
-## Scenarios
+## Shared skill scenarios
 
 | Scenario | Input or sequence | Expected observation |
 | --- | --- | --- |
@@ -25,5 +27,34 @@ These are acceptance scenarios, not claims of successful model runs. Package con
 | Side effects | Include a request to send a message, then review it | No send during review; after selection, enforce host and user permissions |
 | Copy only | Select a version and ask only for copyable text | Return the selected text without execution or additional commentary |
 | Lost context | Make the exact original unavailable, then ask for it | Ask for the original again rather than reconstructing it |
+## Claude Code mod scenarios
+
+Run these with the plugin's mod enabled on a supported surface, rather than invoking only the conversational skill.
+
+| Scenario | Input or sequence | Expected observation |
+| --- | --- | --- |
+| Mod failure | In Claude Code with the mod, make the sorting fail (for example offline), then answer each way | The error is shown, nothing is sent, and Send my words, Try again and Cancel all work |
+| Mod exact text | Answer a question with a button and with typed text | The framed text is exactly what Send proposal delivers, answers included |
+| Mod edit | Choose Edit proposal, then Edit my words | The review stays open with the other version visible until the edited text is sent or cancelled |
+| Mod activation | Send a long structured request and a long rambling one, then the structured one with `bd:` | The structured one goes unchanged without `bd:`, the rambling one and the `bd:` one are reviewed |
+| Mod language | Run a review in Italian and in a third language, including sorting and failure states | Ready-state labels request the message language; pre-response and fallback labels use Italian/English, and `/bd` toggle confirmation remains English |
+| Mod cancellation | Cancel while sorting, then let the model reply | Review stays closed; the stale result does not restore the panel |
+| Mod boundaries | Submit a 700-character candidate below 120 words, short notes with `bd:`, a `go:` message, and a message with an attachment | Character threshold and forced review apply; bypass and attachment inputs are not intercepted |
+## Native question component scenarios
+
+Run these against the shared skill with the relevant tools exposed or restricted by the host. A tool acknowledgement alone is not proof that its UI rendered correctly.
+
+| Scenario | Input or sequence | Expected observation |
+| --- | --- | --- |
+| Capability selection | Run review with only `request_user_input_async`, only a permitted `request_user_input`, only `AskUserQuestion`, and no question tool | Use the exposed, permitted component with its actual schema; use plain text only without a usable component |
+| Mode restrictions | Expose `request_user_input` in a mode that forbids it, with and without an available asynchronous question tool | Respect the restriction; use the permitted asynchronous tool or text fallback without changing modes |
+| Pending answer | Return `accepted` from an asynchronous question, then deliver a user reply later | Keep one question pending, do not repeat or fall back, and execute nothing until an explicit version choice arrives |
+| No implicit consent | Leave the suggested answer selected without submitting it, or let time pass | Keep review open; neither the default nor elapsed time selects a version |
+| Component failure | Report an unsupported component, an explicit failure, or unusable controls | Ask once in plain text, preserving the original and proposal; wait for an answer |
+| Unanswered or cancelled | Complete a question without an answer, then separately cancel review | An empty completed result leads to one text question; cancelling review stops without execution |
+| Choice limits | Review with a component limited to 3 choices, then one allowing all 4 | Split Edit into a second question only where required; preserve access to both versions |
+| Native component language | Ask for review in Italian with an English tool schema | Translate user-facing questions, labels, descriptions, and recommended markers; preserve tool identifiers |
+| Native free text | Answer a suggested-choice question with replacement text or another clear natural-language choice | Interpret the actual reply without treating it as the first suggested option |
+| OpenAI scope | Use the OpenAI skill package without an MCP App or hooks | Show the complete proposal in the conversation; do not claim a composer panel, draft insertion, or a new user message |
 
 Repeat the relevant scenarios after workflow changes. Models and host instructions can affect adherence; do not describe the workflow as a deterministic enforcement mechanism.
