@@ -20,7 +20,7 @@ cd -- "$project_root"
 skill_path=skills/brain-dump/SKILL.md
 source_files=(
   plugin.json .codex-plugin/plugin.json .claude-plugin/plugin.json
-  .claude-plugin/marketplace.json
+  .agents/plugins/marketplace.json .claude-plugin/marketplace.json
   "$skill_path" LICENSE README.md .gitignore .gitattributes
   'docs/Behavior checks.md' scripts/build.sh
   assets/brain-dump-logo.png assets/brain-dump-readme-banner.png
@@ -47,6 +47,16 @@ jq -e -s '
   ($base.extensions."com.openai".interface.shortDescription | type == "string" and length > 0 and length <= 30) and
   $base.extensions."com.openai".interface.category == "Productivity"
 ' plugin.json .codex-plugin/plugin.json .claude-plugin/plugin.json >/dev/null || fail 'Invalid or inconsistent manifests.'
+
+jq -e -s --arg plugin_name "$(jq -r '.name' plugin.json)" '
+  .[0] as $native | .[1] as $claude |
+  $native.name == $claude.name and $native.name == "crongala" and
+  ($native.interface.displayName | type == "string" and length > 0) and
+  ($native.plugins | any(.name == $plugin_name and .source.source == "local" and
+    .source.path == "./" and .policy.installation == "AVAILABLE" and
+    .policy.authentication == "ON_INSTALL" and .category == "Productivity")) and
+  ($claude.plugins | any(.name == $plugin_name and .source == "./"))
+' .agents/plugins/marketplace.json .claude-plugin/marketplace.json >/dev/null || fail 'Invalid or inconsistent marketplace catalogs.'
 
 awk '
   { sub(/\r$/, "") }

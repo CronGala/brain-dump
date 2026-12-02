@@ -15,3 +15,10 @@ Desktop.ini
 *.swp
 *.swo
 *~
+
+# Publish only the OpenAI marketplace catalog under .agents
+!/.agents/
+/.agents/*
+!/.agents/plugins/
+/.agents/plugins/*
+!/.agents/plugins/marketplace.json

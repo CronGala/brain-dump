@@ -73,12 +73,27 @@ Choose one method per client to avoid duplicate discovery. Compare or back up an
 
 | Client | Install | Invoke |
 | --- | --- | --- |
-| ChatGPT | Import `Brain dump (OpenAI).zip` through Plugin Creator where available, then install/select the resulting plugin | Ask to use Brain Dump |
-| Codex | Copy `skills/brain-dump/` to `~/.agents/skills/brain-dump/`, or install the OpenAI plugin | `$brain-dump` for the standalone skill |
+| ChatGPT web/mobile | Import `Brain dump (OpenAI).zip` through Plugin Creator where available, then install/select the resulting plugin | Ask to use Brain Dump |
+| Codex | Install from the repository marketplace below, or copy `skills/brain-dump/` to `~/.agents/skills/brain-dump/` | `$brain-dump` for the standalone skill |
 | Claude | Upload `Brain dump (Skill).zip` in **Customize > Skills > + > Create skill**, then enable it | Ask to use Brain Dump |
 | Claude Code | Copy `skills/brain-dump/` to `~/.claude/skills/brain-dump/`, or load the plugin directory | `/brain-dump` standalone; `/brain-dump:brain-dump` as a plugin |
 
 Codex also supports project-local installation under `.agents/skills/brain-dump/`. Claude Code uses `.claude/skills/brain-dump/` for project-local skills. The installed skill file must be `brain-dump/SKILL.md`. If discovery does not refresh, start a new session. Available import options depend on client and organization permissions.
+
+### Codex marketplace
+
+Install from this repository's marketplace in Codex CLI:
+
+```bash
+codex plugin marketplace add CronGala/brain-dump
+codex plugin add brain-dump@crongala
+```
+
+Start a new session after installation. Supported desktop clients can also add `CronGala/brain-dump` through **Add plugin marketplace**. To use a local clone, replace `CronGala/brain-dump` in the first command with the clone's directory.
+
+The OpenAI catalog at `.agents/plugins/marketplace.json` and the Claude catalog at `.claude-plugin/marketplace.json` both point to the same plugin in the repository root. They share the marketplace name `crongala` and the canonical skill; no duplicate implementation is needed.
+
+Repository marketplaces are a distribution route for supported local clients. Adding one locally does not make the plugin available to personal ChatGPT accounts on the web or mobile; those surfaces use account plugins. Workspace administrators have a separate GitHub import workflow. See [OpenAI marketplace documentation](https://developers.openai.com/plugins/build/plugins#marketplace-metadata).
 
 ### Claude Code marketplace
 
@@ -122,7 +137,7 @@ The build checks manifest consistency and skill frontmatter, scans for common pr
 | `Brain dump (OpenAI).zip` | Portable OpenAI manifest, Codex compatibility manifest, skill, and license |
 | `Brain dump (Claude Code).zip` | Claude Code manifest, skill, and license inside `brain-dump/` |
 | `Brain dump (Skill).zip` | `brain-dump/SKILL.md` and `brain-dump/LICENSE` for skill import |
-| `Brain dump (Source).zip` | Source, documentation, build script, and full license |
+| `Brain dump (Source).zip` | Source, both marketplace catalogs, documentation, build script, and full license |
 
 Every ZIP is checked for its expected inventory and exact source bytes before replacing the generated output. Fixed timestamps and file permissions make repeated builds reproducible with the same toolchain. The build makes no network calls; `dist/` is excluded from Git.
 
