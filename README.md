@@ -70,7 +70,7 @@ For the shared skill, length alone does not trigger review. A structured request
 
 ### Current implementation
 
-Version `0.3.1` provides two interfaces for the same review goal:
+Version `0.3.4` provides two interfaces for the same review goal:
 
 | Installation | Implemented experience |
 | --- | --- |
@@ -80,7 +80,22 @@ Version `0.3.1` provides two interfaces for the same review goal:
 
 The OpenAI package contains no composer interception hook, custom panel, or MCP server. The Claude Code mod is specific to compatible Claude Code surfaces; it does not add its panel to ordinary Claude app chat. For the component selection rules and mod controls, see the [usage guide](docs/README.md).
 
-Build validation checks package structure and source bytes. Conversational behavior and mod rendering still require checks in the target client; [Behavior checks](docs/Behavior%20checks.md) is the manual acceptance checklist, not a record of passed tests.
+#### Claude compared with ChatGPT and Codex
+
+The shared skill defines the same review workflow across clients; the controls depend on the session. The Claude Code plugin also adds a mod with a separate pre-send interface. The main differences in the current implementation:
+
+| Aspect | Claude app and Claude Code standalone skill | Claude Code plugin (mod) | ChatGPT and Codex |
+| --- | --- | --- | --- |
+| Where review happens | In the conversation | In a panel above the prompt, before the held text becomes the operational request; classification already uses a model call | In the conversation |
+| What starts it | Explicit invocation, or implicit review of eligible rough notes when the skill is discoverable | With the mod enabled, `bd:` forces review; at least 120 words or 700 characters triggers classification of eligible text | Explicit invocation, or implicit review of eligible rough notes when the skill is discoverable |
+| Questions | One at a time with an exposed, permitted question tool such as `AskUserQuestion`; text fallback otherwise | Up to three shown together, with buttons and a free-text field | One at a time with an exposed, permitted tool such as `request_user_input_async` or `request_user_input`; text fallback otherwise |
+| After your choice | The selected text becomes the request in the same conversation; no new message is sent for you | A send button submits the chosen text as a user message; submitting edited text in the composer also ends review | The selected text becomes the request in the same conversation; no new message is sent for you |
+| Question or sorting failure | Unusable question controls lead to one plain-text question; an asynchronous acknowledgement remains pending | A sorting error holds the text for sending the original, retrying, or cancelling | Unusable question controls lead to one plain-text question; an asynchronous acknowledgement remains pending |
+| Model processing | Normal conversation turns; no separate model call implemented by the skill | One explicit auxiliary call per sorting attempt, including classification; retry calls again | Normal conversation turns; no separate model call implemented by the skill |
+
+The full comparison, including editing, language and stored state, is in [Behavior by client](docs/README.md#behavior-by-client).
+
+Build validation checks package structure and source bytes. Conversational behavior and mod rendering still require checks in the target client. [Behavior checks](docs/Behavior%20checks.md) defines the scenarios; the [automated tests](#tests) cover different layers for Claude, Claude Code, ChatGPT, and Codex. The [test results](docs/Test%20results.md) record observed results and remaining client checks.
 
 ## Install
 
@@ -152,9 +167,24 @@ The build checks manifest consistency and skill frontmatter, scans for common pr
 | `Brain dump (OpenAI).zip` | Portable OpenAI manifest, Codex compatibility manifest, shared skill, logo, and license |
 | `Brain dump (Claude Code).zip` | Claude Code manifest, shared skill, mod handlers, state types, logo, and license inside `brain-dump/` |
 | `Brain dump (Skill).zip` | Shared skill, logo, and license inside `brain-dump/` for skill import; no mod |
-| `Brain dump (Source).zip` | Source, both marketplace catalogs, documentation, build script, and full license |
+| `Brain dump (Source).zip` | Source, both marketplace catalogs, documentation, build script, tests with their tooling and workflow, and full license |
 
 Every ZIP is checked for its expected inventory and exact source bytes before replacing the generated output. Fixed timestamps and file permissions make repeated builds reproducible with the same toolchain. The build makes no network calls; `dist/` is excluded from Git.
+
+## Tests
+
+Install the development tools with `npm ci` on Node.js 22 or later. These tools are separate from plugin installation.
+
+| Command | Coverage | Requirements |
+| --- | --- | --- |
+| `npm test` | Static skill and package checks for all four clients, plus Claude Code mod logic on a mock engine | Node.js. Package checks also need Bash, `jq`, `zip`, and `unzip` |
+| `npm run test:claude` | Builds the packages and checks the standalone Claude app skill ZIP | Bash build tools (Linux, macOS, or WSL) |
+| `npm run test:claude-code` | Shared-skill scenarios through Claude Code headless, including skill invocation | Authenticated Claude Code CLI |
+| `npm run test:codex` | The same conversational scenarios through Codex CLI with the repository skill provided as instructions | Authenticated Codex CLI. Native UI and plugin discovery remain separate checks |
+| `npm run test:chatgpt` | ChatGPT Work browser smoke test for the installed plugin, including native choices and review decisions | Playwright Chromium and a dedicated signed-in browser profile |
+| `npm run test:openai -- --model MODEL` | The same conversational scenarios through the OpenAI Responses API | `OPENAI_API_KEY` and access to the selected API model. This checks model behavior independently of the ChatGPT UI |
+
+[Behavior checks](docs/Behavior%20checks.md) defines the scenarios. `tests/coverage.json` records the layers that exercise each one. The [test results](docs/Test%20results.md) explain how to run each layer, what has been observed, and which behaviors still need a real client.
 
 ## Privacy and permissions
 

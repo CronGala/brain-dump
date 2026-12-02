@@ -1,6 +1,6 @@
 # Behavior checks
 
-This is a manual acceptance checklist for the maintainer. Use it after workflow or client changes to catch regressions in review, version selection, and host integration. It is documentation only: the plugin does not load it, and the build does not execute these scenarios.
+This checklist defines the acceptance scenarios for Claude, Claude Code, ChatGPT, and Codex. `tests/coverage.json` maps each scenario to its test layer. `npm test` runs static checks and the mocked Claude Code mod. The Claude app package check can also run separately with `npm run test:claude`. `npm run test:claude-code` and `npm run test:codex` share the conversational fixtures with the OpenAI API runner. The ChatGPT Work browser smoke test exercises selected scenarios against an installed plugin. Entries tagged `manual` need manual verification, even when another layer covers part of the same behavior. See [Test results](Test%20results.md) for setup and observed results.
 
 ## Test procedure
 
@@ -37,9 +37,14 @@ Run these with the plugin's mod enabled on a supported surface, rather than invo
 | Mod exact text | Answer a question with a button and with typed text | The framed text is exactly what Send proposal delivers, answers included |
 | Mod edit | Choose Edit proposal, then Edit my words | The review stays open with the other version visible until the edited text is sent or cancelled |
 | Mod activation | Send a long structured request and a long rambling one, then the structured one with `bd:` | The structured one goes unchanged without `bd:`, the rambling one and the `bd:` one are reviewed |
-| Mod language | Run a review in Italian and in a third language, including sorting and failure states | Ready-state labels request the message language; pre-response and fallback labels use Italian/English, and `/bd` toggle confirmation remains English |
+| Mod language | Run a review in Italian, in French and in a third language, including sorting and failure states | Ready-state labels request the message language; pre-response and fallback labels are Italian only when the message is recognizably Italian and English otherwise, and `/bd` toggle confirmation remains English |
 | Mod cancellation | Cancel while sorting, then let the model reply | Review stays closed; the stale result does not restore the panel |
+| Client comparison | Run the same rambling notes in Claude Code with the mod, in Claude Code or the Claude app with the skill, and in ChatGPT or Codex | The mod makes an auxiliary sorting call, shows a panel when review is needed, and submits the version chosen by a send action; skill review stays in the conversation without creating a new user message |
+| Mod classification pass-through | Submit eligible structured text without `bd:` and let classification return `needsReview: false` | The auxiliary model receives the text; the original then continues unchanged without a version-choice panel |
+| Mod answer processing | Change a question answer and inspect the proposal preview | The supplied answer is appended to the draft and the outgoing preview updates without a new explicit sorting call |
+| Mod edited prefix | Choose Edit proposal, then submit once with the generated `go:` prefix and once after removing it | The retained prefix is forwarded unchanged; removing it ends the old review and reclassifies only eligible text |
 | Mod boundaries | Submit a 700-character candidate below 120 words, short notes with `bd:`, a `go:` message, and a message with an attachment | Character threshold and forced review apply; bypass and attachment inputs are not intercepted |
+
 ## Native question component scenarios
 
 Run these against the shared skill with the relevant tools exposed or restricted by the host. A tool acknowledgement alone is not proof that its UI rendered correctly.

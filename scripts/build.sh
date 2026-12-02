@@ -4,7 +4,7 @@ export LC_ALL=C TZ=UTC
 
 fail() { printf 'Error: %s\n' "$*" >&2; exit 1; }
 [[ $# -eq 0 ]] || fail 'This script takes no arguments.'
-for tool in jq zip unzip cmp grep awk mktemp touch chmod cp mv sort; do
+for tool in jq zip unzip cmp grep awk mktemp touch chmod cp mv sort find; do
   command -v "$tool" >/dev/null 2>&1 || fail "Required command not found: $tool"
 done
 if command -v sha256sum >/dev/null 2>&1; then
@@ -22,11 +22,19 @@ source_files=(
   plugin.json .codex-plugin/plugin.json .claude-plugin/plugin.json
   .agents/plugins/marketplace.json .claude-plugin/marketplace.json
   "$skill_path" LICENSE README.md .gitignore .gitattributes
-  docs/README.md 'docs/Behavior checks.md' scripts/build.sh
+  docs/README.md 'docs/Behavior checks.md' 'docs/Test results.md' scripts/build.sh
   assets/brain-dump-logo.png assets/brain-dump-readme-banner.png
   assets/brain-dump-social-preview.png
   hooks/hooks.json hooks/register.tsx types/index.d.ts
+  package.json package-lock.json
 )
+# The tests and their workflow belong to the source; live test reports and editor leftovers do not.
+test_count=0
+while IFS= read -r test_file; do
+  source_files+=("$test_file")
+  test_count=$((test_count + 1))
+done < <(find tests .github -type f ! -path 'tests/live/out/*' ! -name '.DS_Store' ! -name '*~' ! -name '*.sw?' | LC_ALL=C sort)
+[[ $test_count -gt 0 ]] || fail 'No test or workflow files found under tests and .github.'
 for file in "${source_files[@]}"; do
   [[ -f "$file" && ! -L "$file" ]] || fail "Missing file or symbolic link: $file"
   case "$file" in *.png) continue ;; esac

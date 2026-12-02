@@ -1,0 +1,23 @@
+{
+  "name": "brain-dump-dev",
+  "private": true,
+  "type": "module",
+  "description": "Development tools for Brain Dump: automated checks and live client tests. The skill and plugin themselves need no install or build step.",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "test": "node --test \"tests/static/*.test.mjs\" \"tests/mod/*.test.mjs\"",
+    "test:claude": "node --test --test-name-pattern=\"the Skill package for the Claude app\" tests/static/packages.test.mjs",
+    "test:claude-code": "node tests/live/run.mjs --host claude",
+    "test:codex": "node tests/live/run.mjs --host codex",
+    "test:openai": "node tests/live/run.mjs --host openai",
+    "test:chatgpt": "node tests/live/chatgpt.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2",
+    "typescript": "5.6.3"
+  }
+}

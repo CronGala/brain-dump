@@ -1,6 +1,10 @@
 # Generated release packages
 /dist/
 
+# Test tooling and live test output
+/node_modules/
+/tests/live/out/
+
 # Local environment and secrets
 .env
 .env.*
