@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="docs/README.md">Guide</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#install">Install</a> ·
   <a href="#build-the-packages">Build</a> ·
