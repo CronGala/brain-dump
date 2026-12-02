@@ -243,11 +243,12 @@ function isLong(text: string): boolean {
 }
 
 // Italian or English words decide the labels shown before the model has answered.
+// Only words that are not shared with French, Spanish or Portuguese count as Italian.
 function fallback(text: string): BrainDumpLabels {
-  const italian = text.match(/\b(il|lo|la|le|gli|che|di|un|una|per|con|non|sono|è|ho|come|ma|se|del|della)\b/gi)?.length ?? 0
+  const italian = text.match(/(?<!\p{L})(il|che|non|è|sono|gli|della|dello|delle|dei|nel|nella|ho|ma|anche|perché|questo|quello|cosa)(?!\p{L})/giu)?.length ?? 0
   const english = text.match(/\b(the|and|to|of|is|are|for|with|not|have|that|this|but|you|it)\b/gi)?.length ?? 0
 
-  return italian > english ? IT : EN
+  return italian >= 2 && italian > english ? IT : EN
 }
 
 async function begin($: EngineInterface, text: string) {
