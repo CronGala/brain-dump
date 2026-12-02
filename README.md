@@ -1,5 +1,6 @@
 <h1 align="center">Brain Dump</h1>
-<p align="center"><strong>Speak your thoughts. Review your prompt. Choose what happens next.</strong></p>
+
+![Brain Dump - Speak your thoughts. Review your prompt. Choose what happens next.](assets/brain-dump-readme-banner.png)
 
 <p align="center">
   <a href="LICENSE"><img alt="License: GPL v3 only" src="https://img.shields.io/badge/license-GPL--3.0--only-blue?style=flat-square"></a>

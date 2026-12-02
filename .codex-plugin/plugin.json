@@ -1,6 +1,6 @@
 {
   "name": "brain-dump",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "description": "Turn rough notes into a reviewed prompt before acting.",
   "license": "GPL-3.0-only",
   "interface": {
@@ -9,7 +9,9 @@
     "longDescription": "Dictate your thoughts or paste rough notes, clarify what matters, and review a proposed prompt. Choose the proposal, the untouched original, or an edited version before proceeding. Questions, proposals, and choices follow your language.",
     "category": "Productivity",
     "defaultPrompt": "Help me turn a brain dump into a prompt. Ask me to paste my notes.",
-    "capabilities": []
+    "capabilities": [],
+    "logo": "./assets/brain-dump-logo.png",
+    "composerIcon": "./assets/brain-dump-logo.png"
   },
   "skills": "./skills"
 }

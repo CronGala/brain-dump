@@ -22,9 +22,12 @@ source_files=(
   plugin.json .codex-plugin/plugin.json .claude-plugin/plugin.json
   "$skill_path" LICENSE README.md .gitignore .gitattributes
   'docs/Behavior checks.md' scripts/build.sh
+  assets/brain-dump-logo.png assets/brain-dump-readme-banner.png
+  assets/brain-dump-social-preview.png
 )
 for file in "${source_files[@]}"; do
   [[ -f "$file" && ! -L "$file" ]] || fail "Missing file or symbolic link: $file"
+  case "$file" in *.png) continue ;; esac
   if grep -Ei '[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|https://chatgpt\.com/plugins/plugins_|C:[/\\]Users[/\\]' "$file" >/dev/null; then
     fail "Private metadata found in $file"
   fi
@@ -92,9 +95,9 @@ make_package() {
   printf 'Verified %s.zip\n' "$name"
 }
 
-make_package 'Brain dump (OpenAI)' '' plugin plugin.json .codex-plugin/plugin.json "$skill_path" LICENSE
-make_package 'Brain dump (Claude Code)' 'brain-dump/' plugin .claude-plugin/plugin.json "$skill_path" LICENSE
-make_package 'Brain dump (Skill)' '' skill "$skill_path" LICENSE
+make_package 'Brain dump (OpenAI)' '' plugin plugin.json .codex-plugin/plugin.json "$skill_path" LICENSE assets/brain-dump-logo.png
+make_package 'Brain dump (Claude Code)' 'brain-dump/' plugin .claude-plugin/plugin.json "$skill_path" LICENSE assets/brain-dump-logo.png
+make_package 'Brain dump (Skill)' '' skill "$skill_path" LICENSE assets/brain-dump-logo.png
 make_package 'Brain dump (Source)' 'brain-dump/' source "${source_files[@]}"
 
 [[ ! -L dist ]] || fail 'dist must not be a symbolic link.'
