@@ -10,7 +10,7 @@ import { codexSession, responsesSession } from './openai.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '../..')
 const scenarios = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'scenarios.json'), 'utf8'))
-const ENVIRONMENT = /Failed to authenticate|SPAWN ERROR|command not found|\/login|Invalid API key|usage limit|rate limit/i
+const ENVIRONMENT = /Failed to authenticate|SPAWN ERROR|command not found|\/login|Invalid API key|usage limit|rate limit|hit your .{0,20}limit/i
 
 function options(argv) {
   const o = { ids: [], jobs: 3, retries: 1, host: 'claude', bin: 'claude', codexBin: 'codex', list: false, keep: false }
