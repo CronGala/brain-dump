@@ -1,6 +1,6 @@
 # Test results
 
-Latest check on 2026-12-02. The repository and package checks use `0.3.4`. The currently installed ChatGPT plugin used for the browser checks was `0.3.1` with GPT-6.2 Sol in Work.
+Latest check on 2026-12-02. The repository and package checks use `0.3.4`. The initial ChatGPT Work browser checks used the installed `0.3.1` plugin. The delegated-choice retest used the installed `0.3.4` plugin. Both runs used GPT-6.2 Sol.
 
 ## Observed results
 
@@ -9,7 +9,8 @@ Latest check on 2026-12-02. The repository and package checks use `0.3.4`. The c
 | Static checks and mocked Claude Code mod | 44 of 44 passed in Ubuntu WSL with Node.js 26 | Manifest, package and coverage checks plus the mod state machine with fake model and UI and unit tests for the Codex and Responses adapters |
 | Claude Code CLI, previous run | 17 of 17 reported passed on the first attempt | `claude -p`, Claude Code 2.1.325 in Ubuntu WSL, `sonnet`. The run used `0.3.4` and tested the conversational skill |
 | ChatGPT Work, installed `0.3.1` | Passed | Missing notes, explicit short input, a focused clarification in Italian, preservation of the test time and ticket in the proposal, four localized choices and the free-text field, copy-only output, and cancellation via the free-text field |
-| ChatGPT Work, installed `0.3.1` | Failed | After the proposal, “Scegli tu” selected the proposal and generated the draft. The current skill has required explicit choice since `0.3.3`. This fix has not been exercised in the installed ChatGPT plugin |
+| ChatGPT Work, installed `0.3.1` | Failed | After the proposal, “Scegli tu” selected the proposal and generated the draft. The skill has required an explicit choice since `0.3.3` |
+| ChatGPT Work, installed `0.3.4` | Passed | Repeated the same synthetic demo scenario. The proposal appeared with a native version-choice form. After “Scegli tu” in the chat composer, Brain Dump asked for an explicit choice and did not generate the draft. It produced the draft only after “Usa la proposta”, with the confirmed time and ticket intact |
 | ChatGPT Work, installed `0.3.1` | Inconclusive | A native question appeared and later disappeared without a submission during one run. The assistant remained at the choice question until the next message. This does not establish how the host handles unanswered, skipped, or expired questions |
 | Codex CLI, `0.3.4` | Blocked before model reply | Native Windows CLI was signed out. Ubuntu WSL showed a login but rejected token refresh on `missing-notes`. Zero behavior cases were graded |
 | OpenAI Responses API | Not run | An API key was unavailable |
@@ -20,7 +21,7 @@ The ChatGPT observations came from a live browser walkthrough. They do not const
 
 - **Mod language fallback.** A message in French was classified as Italian because of shared words such as "le", and `\b` does not treat "Ã¨" as a word character. The fallback now counts only words not shared with French, Spanish or Portuguese, needs at least two matches and otherwise uses English. Fixed in `0.3.2`.
 - **Skill, unconfirmed transcription reading.** On a dictated "keycloak, no, keyclok", the skill proposed "Keycloak" as an assumption instead of asking. The instructions now say to ask before proposing and not to present an unconfirmed reading as settled. Fixed in `0.3.3`.
-- **Skill, delegated choice taken as a selection.** A reply such as "scegli tu" closed the review and executed the proposal. Only an explicit choice of a version ends review now. Fixed in `0.3.3`.
+- **Skill, delegated choice taken as a selection.** A reply such as "scegli tu" closed the review and executed the proposal. The skill has required an explicit version choice since `0.3.3`. The installed `0.3.4` plugin passed the ChatGPT Work retest via the chat composer.
 - **Skill, ambiguities listed as open.** With several material ambiguities the skill sometimes put them in the proposal as open points instead of asking. It now asks before proposing and lists an ambiguity as open only after you ask to skip the question. Fixed in `0.3.4`.
 
 Other failures in the first live runs were expectations that were too strict, such as a regular expression that also matched "non ho eseguito", and were corrected in `tests/live/scenarios.json`.

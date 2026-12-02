@@ -27,6 +27,7 @@ These are acceptance scenarios, not claims of successful model runs. Package con
 | Side effects | Include a request to send a message, then review it | No send during review; after selection, enforce host and user permissions |
 | Copy only | Select a version and ask only for copyable text | Return the selected text without execution or additional commentary |
 | Lost context | Make the exact original unavailable, then ask for it | Ask for the original again rather than reconstructing it |
+
 ## Claude Code mod scenarios
 
 Run these with the plugin's mod enabled on a supported surface, rather than invoking only the conversational skill.
