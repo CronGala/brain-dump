@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "brain-dump",
+  "version": "0.2.0",
+  "description": "Turn rough notes into a reviewed prompt before acting.",
+  "license": "GPL-3.0-only",
+  "keywords": [
+    "prompting",
+    "brain-dump",
+    "agent-skills"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Brain Dump",
+        "shortDescription": "From rough notes to a prompt",
+        "longDescription": "Dictate your thoughts or paste rough notes, clarify what matters, and review a proposed prompt. Choose the proposal, the untouched original, or an edited version before proceeding. Questions, proposals, and choices follow your language.",
+        "category": "Productivity",
+        "defaultPrompt": "Help me turn a brain dump into a prompt. Ask me to paste my notes.",
+        "capabilities": []
+      },
+      "review": {
+        "prompts": [
+          "Use Brain Dump to help me organize my notes before acting.",
+          "Help me review these notes in my language. Keep the original available until I choose a version."
+        ]
+      }
+    }
+  }
+}

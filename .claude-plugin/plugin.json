@@ -1,0 +1,11 @@
+{
+  "name": "brain-dump",
+  "version": "0.2.0",
+  "description": "Turn rough notes into a reviewed prompt before acting.",
+  "license": "GPL-3.0-only",
+  "keywords": [
+    "prompting",
+    "brain-dump",
+    "agent-skills"
+  ]
+}
