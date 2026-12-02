@@ -80,6 +80,8 @@ Choose one method per client to avoid duplicate discovery. Compare or back up an
 
 Codex also supports project-local installation under `.agents/skills/brain-dump/`. Claude Code uses `.claude/skills/brain-dump/` for project-local skills. The installed skill file must be `brain-dump/SKILL.md`. If discovery does not refresh, start a new session. Available import options depend on client and organization permissions.
 
+### Claude Code marketplace
+
 To load the Claude Code plugin from a clone of this repository:
 
 ```bash
@@ -87,6 +89,13 @@ claude --plugin-dir .
 ```
 
 Alternatively, extract `Brain dump (Claude Code).zip` and pass its `brain-dump/` folder to `--plugin-dir`.
+
+To install the plugin persistently from this repository's own marketplace:
+
+```bash
+claude plugin marketplace add CronGala/brain-dump
+claude plugin install brain-dump@crongala
+```
 
 Official client guides: [OpenAI skills](https://learn.chatgpt.com/docs/build-skills), [Claude skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude), and [Claude Code plugins](https://code.claude.com/docs/en/plugins).
 

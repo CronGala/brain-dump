@@ -20,6 +20,7 @@ cd -- "$project_root"
 skill_path=skills/brain-dump/SKILL.md
 source_files=(
   plugin.json .codex-plugin/plugin.json .claude-plugin/plugin.json
+  .claude-plugin/marketplace.json
   "$skill_path" LICENSE README.md .gitignore .gitattributes
   'docs/Behavior checks.md' scripts/build.sh
   assets/brain-dump-logo.png assets/brain-dump-readme-banner.png

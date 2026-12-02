@@ -3,7 +3,14 @@
   "version": "0.2.2",
   "description": "Turn rough notes into a reviewed prompt before acting.",
   "license": "GPL-3.0-only",
+  "author": {
+    "name": "Gianluca Carputo (CronGala)",
+    "url": "https://github.com/CronGala"
+  },
   "icon": "./assets/brain-dump-logo.png",
+  "homepage": "https://github.com/CronGala/brain-dump",
+  "documentationUrl": "https://github.com/CronGala/brain-dump/tree/main/docs",
+  "supportUrl": "https://github.com/CronGala/brain-dump/issues",
   "keywords": [
     "prompting",
     "brain-dump",

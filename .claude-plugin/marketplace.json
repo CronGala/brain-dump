@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "crongala",
+  "description": "Claude Code plugins by CronGala.",
+  "owner": {
+    "name": "Gianluca Carputo (CronGala)",
+    "url": "https://github.com/CronGala"
+  },
+  "plugins": [
+    {
+      "name": "brain-dump",
+      "description": "Turn rough notes into a reviewed prompt before acting.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
