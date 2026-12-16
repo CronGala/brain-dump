@@ -1,12 +1,12 @@
 # Test results
 
-Latest check on 2026-12-02. The repository and package checks use `0.3.4`. The initial ChatGPT Work browser checks used the installed `0.3.1` plugin. The delegated-choice retest used the installed `0.3.4` plugin. Both runs used GPT-6.2 Sol.
+Latest automated check on 2026-12-16 for `0.3.5`: all 44 tests passed in Ubuntu WSL, including the package build and archive checks, with no skipped tests. Live client and model checks were not rerun for this release. The live observations below were recorded on 2026-12-02: the initial ChatGPT Work browser checks used the installed `0.3.1` plugin, and the delegated-choice retest used the installed `0.3.4` plugin. Both ChatGPT runs used GPT-6.2 Sol.
 
 ## Observed results
 
 | Target | Result | What was exercised |
 | --- | --- | --- |
-| Static checks and mocked Claude Code mod | 44 of 44 passed in Ubuntu WSL with Node.js 26 | Manifest, package and coverage checks plus the mod state machine with fake model and UI and unit tests for the Codex and Responses adapters |
+| Static checks and mocked Claude Code mod | 44 of 44 passed for `0.3.5` in Ubuntu WSL | Manifest, package and coverage checks plus the mod state machine with fake model and UI and unit tests for the Codex and Responses adapters |
 | Claude Code CLI, latest run | 17 of 17 passed, one of them (`untouched-original`) only after a retry | `claude -p`, Claude Code 2.1.325 in Ubuntu WSL, `sonnet`. The run used `0.3.4` and tested the conversational skill, including that the skill was invoked and that no shell or file tool was requested. The retried scenario asserts that the final reply does not repeat a detail added later, which the model sometimes mentions when explaining what it left out |
 | Claude Code CLI, an intermediate run | Discarded | 9 scenarios failed with "skill not invoked" because the account had reached its 5-hour usage limit and every reply was the limit message. The runner did not recognize that message as an environment problem; it does now, so it reports the environment instead of a failure |
 | ChatGPT Work, installed `0.3.1` | Passed | Missing notes, explicit short input, a focused clarification in Italian, preservation of the test time and ticket in the proposal, four localized choices and the free-text field, copy-only output, and cancellation via the free-text field |

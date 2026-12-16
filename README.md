@@ -70,7 +70,7 @@ For the shared skill, length alone does not trigger review. A structured request
 
 ### Current implementation
 
-Version `0.3.4` provides two interfaces for the same review goal:
+Version `0.3.5` provides two interfaces for the same review goal:
 
 | Installation | Implemented experience |
 | --- | --- |

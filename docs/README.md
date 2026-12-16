@@ -156,7 +156,7 @@ Each sorting attempt requests a `sonnet` completion through Claude Code with `ti
 
 ## Implementation and verification
 
-Version `0.3.4` includes the shared skill and Claude Code mod described above. The OpenAI package uses the session's question tools; it does not register MCP forms, an MCP App, or prompt interception hooks. Package construction validates manifests, archive inventories, and exact source bytes. This does not test the host's UI rendering, model responses, installation, or discovery.
+Version `0.3.5` includes the shared skill and Claude Code mod described above. The OpenAI package uses the session's question tools; it does not register MCP forms, an MCP App, or prompt interception hooks. Package construction validates manifests, archive inventories, and exact source bytes. This does not test the host's UI rendering, model responses, installation, or discovery.
 
 The test tooling covers the Claude app package (`npm run test:claude`), Claude Code conversational behavior (`npm run test:claude-code`), Claude Code package and mod logic (`npm test`), Codex CLI, and the installed plugin in ChatGPT Work. The OpenAI API runner evaluates the same shared instructions without the consumer interface. Some checks need authentication, and native-question behavior outside the ChatGPT smoke test still needs the target client. See [Behavior checks](Behavior%20checks.md) for the scenarios and [Test results](Test%20results.md) for reproducible commands and observed results.
 
