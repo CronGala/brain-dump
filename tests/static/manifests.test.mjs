@@ -16,7 +16,7 @@ test('the three manifests agree on name, version, license and description', () =
     assert.equal(manifest.license, base.license)
     assert.equal(manifest.description, base.description)
   }
-  assert.equal(base.license, 'GPL-3.0-only')
+  assert.equal(base.license, 'GPL-3.0-or-later')
 })
 
 test('the Claude Code manifest points to files that exist', () => {

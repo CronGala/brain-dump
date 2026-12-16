@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "description": "Development tools for Brain Dump: automated checks and live client tests. The skill and plugin themselves need no install or build step.",
-  "license": "GPL-3.0-only",
+  "license": "GPL-3.0-or-later",
   "engines": {
     "node": ">=22"
   },

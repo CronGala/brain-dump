@@ -2,7 +2,7 @@
   "name": "brain-dump",
   "version": "0.3.4",
   "description": "Turn rough notes into a reviewed prompt before acting.",
-  "license": "GPL-3.0-only",
+  "license": "GPL-3.0-or-later",
   "author": {
     "name": "Gianluca Carputo (CronGala)",
     "url": "https://github.com/CronGala"

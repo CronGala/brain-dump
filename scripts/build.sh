@@ -49,7 +49,7 @@ jq -e -s '
   $base."$schema" == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json" and
   $base.name == "brain-dump" and
   ($base.version | type == "string" and test("^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$")) and
-  $base.license == "GPL-3.0-only" and
+  $base.license == "GPL-3.0-or-later" and
   ($base.description | type == "string" and length > 0) and
   ([$codex, $claude] | all(.[]; .name == $base.name and .version == $base.version and .license == $base.license and .description == $base.description)) and
   $codex.interface == $base.extensions."com.openai".interface and

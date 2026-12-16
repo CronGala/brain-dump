@@ -3,7 +3,7 @@
 ![Brain Dump - Speak your thoughts. Review your prompt. Choose what happens next.](assets/brain-dump-readme-banner.png)
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: GPL v3 only" src="https://img.shields.io/badge/license-GPL--3.0--only-blue?style=flat-square"></a>
+  <a href="LICENSE"><img alt="License: GPL v3 or later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent_Skills-portable-6D5BD0?style=flat-square"></a>
   <a href="#build-the-packages"><img alt="Build with Bash" src="https://img.shields.io/badge/build-Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white"></a>
 </p>
@@ -198,6 +198,6 @@ After you select a version, the requested task may use tools according to host a
 
 ## License
 
-[GNU GPL v3 only](LICENSE), identified as `GPL-3.0-only`. Preserve the license and provide corresponding source when redistributing under its terms. The source ZIP is the complete redistribution bundle; accompany plugin and skill packages with the source when sharing them.
+[GNU GPL v3 or later](LICENSE), identified as `GPL-3.0-or-later`. Preserve the license and provide corresponding source when redistributing under its terms. The source ZIP is the complete redistribution bundle; accompany plugin and skill packages with the source when sharing them.
 
-This project is maintained by its author and does not accept pull requests. You are welcome to fork it and develop your own changes under the GPL v3 license.
+This project is maintained by its author and does not accept pull requests. You are welcome to fork it and develop your own changes under the GPL v3 or later license.
